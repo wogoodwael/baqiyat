@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "34887193510",
+    "project_id": "athr-2f7cb",
+    "storage_bucket": "athr-2f7cb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:34887193510:android:d18503998fd24ff4b57567",
+        "android_client_info": {
+          "package_name": "com.baqiyat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBI-isZZ3D962RO46QL493_jvvFxNSVcU0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

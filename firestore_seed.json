@@ -1,0 +1,142 @@
+{
+  "projects": {
+    "water_general": {
+      "title": "سقيا ماء للمحتاجين",
+      "description": "ساهمي في توفير الماء للجميع كصدقة جارية",
+      "target": 100,
+      "colorHex": "C49A32",
+      "icon": "water_drop",
+      "isActive": true
+    },
+    "quran_mosque": {
+      "title": "وقف مصاحف للمسجد",
+      "description": "ساهمي في توفير مصاحف للمسجد",
+      "target": 100,
+      "colorHex": "6DA486",
+      "icon": "menu_book",
+      "isActive": true
+    }
+  },
+  "duas": {
+    "example_dua_1": {
+      "text": "اللهم اغفر لهم وارحمهم وعافهم واعف عنهم",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 1
+    },
+    "example_dua_2": {
+      "text": "اللهم اجعل قبره روضة من رياض الجنة",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 2
+    },
+    "example_dua_3": {
+      "text": "اللهم نور قبره ووسع مدخله واغسله بالماء والثلج والبرد",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 3
+    },
+    "example_dua_4": {
+      "text": "اللهم يمن كتابه وهون حسابه ولين ترابه وثبت أقدامه وألهمه حسن الجواب",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 4
+    },
+    "example_dua_5": {
+      "text": "اللهم آنسه في وحدته وآنسه في وحشته وآنسه في غربته",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 5
+    },
+    "example_dua_6": {
+      "text": "اللهم بدّل سيئاته حسنات وادخله الجنة بلا حساب",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 6
+    },
+    "example_dua_7": {
+      "text": "اللهم اجعل عمله في ميزان حسناته وارزقه السكينة في قبره",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 7
+    },
+    "example_dua_8": {
+      "text": "اللهم ارحم ضعفهم وتجاوز عن سيئاتهم واجمعنا بهم في جنات النعيم",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 8
+    },
+    "example_dua_9": {
+      "text": "اللهم آنس وحشته وقه عذاب القبر ووسع مدخله",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 9
+    },
+    "example_dua_10": {
+      "text": "اللهم اجعل لقبره نوراً إلى يوم يبعثون",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 10
+    },
+    "example_dua_11": {
+      "text": "اللهم تقبله بقبول حسن واجعل الجنة مثواه",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 11
+    },
+    "example_dua_12": {
+      "text": "اللهم أجرنا في مصيبتنا واخلف لنا خيرًا منها",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 12
+    },
+    "example_dua_13": {
+      "text": "اللهم ارزق أهله الصبر والسلوان واجعلهم من الشاكرين",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 13
+    },
+    "example_dua_14": {
+      "text": "اللهم اجعل منزلته في الفردوس الأعلى",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 14
+    },
+    "example_dua_15": {
+      "text": "اللهم، إن كان محسناً فزد في إحسانه، وإن كان مسيئاً فتجاوز عن سيئاته",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 15
+    },
+    "example_dua_16": {
+      "text": "اللهم اعف عنه واغسله بالماء والثلج والبرد وانقه من الذنوب كما ينقى الثوب الأبيض من الدنس",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 16
+    },
+    "example_dua_17": {
+      "text": "اللهم جازه بالحسنات إحسانا وبالسيئات عفواً وغفراناً",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 17
+    },
+    "example_dua_18": {
+      "text": "اللهم افسح له في قبره ونوّر له فيه",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 18
+    },
+    "example_dua_19": {
+      "text": "اللهم ألهمنا الصبر على فراقه وامنحنا الرضا بقضائك",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 19
+    },
+    "example_dua_20": {
+      "text": "اللهم ثبت قلبه عند السؤال وارحمه رحمة واسعة",
+      "category": "للمتوفى",
+      "isActive": true,
+      "order": 20
+    }
+  }
+}
