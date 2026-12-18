@@ -24,6 +24,7 @@ dependencies:
   flutter_launcher_icons: ^0.14.4
   image_picker: ^1.1.2
   share_plus: ^10.1.4
+  quran: ^1.4.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

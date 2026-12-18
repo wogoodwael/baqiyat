@@ -4,6 +4,7 @@ import 'package:athar/features/home/data/models/person_model.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:athar/features/impact/surah_page.dart';
+import 'package:quran/quran.dart';
 
 /// صفحة أثري: أدعية وقراءة قرآن تهديها للمتوفى، من غير مساهمات مالية.
 class ImpactPage extends StatefulWidget {
@@ -25,14 +26,7 @@ class _ImpactPageState extends State<ImpactPage> {
   Person? selected;
   int duaOffset = 0;
 
-  static const surahs = [
-    ('الفاتحة', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'),
-    ('يس', 'يس ۝ وَالْقُرْآنِ الْحَكِيمِ ۝ إِنَّكَ لَمِنَ الْمُرْسَلِينَ ۝ عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ'),
-    ('الملك', 'تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ ۝ الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا'),
-    ('الإخلاص', 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'),
-    ('الفلق', 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ'),
-    ('الناس', 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ'),
-  ];
+  static const surahs = [1, 36, 67, 112, 113, 114];
 
   @override
   Widget build(BuildContext context) {
@@ -95,15 +89,14 @@ class _ImpactPageState extends State<ImpactPage> {
             elevation: 0,
             child: ListTile(
               leading: const Icon(Icons.menu_book_outlined, color: forest),
-              title: Text('سورة ${s.$1}'),
+              title: Text('سورة ${getSurahNameArabic(s)}'),
               subtitle: const Text('اضغطي للقراءة كاملة'),
               trailing: const Icon(Icons.chevron_left),
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (_) => SurahPage(
-                    title: s.$1,
-                    text: s.$2,
+                    surahNumber: s,
                     person: person,
                     onRead: widget.onQuranRead,
                   ),
