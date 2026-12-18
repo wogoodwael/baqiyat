@@ -25,10 +25,37 @@ class AtharApp extends StatelessWidget {
                         title: 'أثر',
                         theme: ThemeData(
                             useMaterial3: true,
-                            scaffoldBackgroundColor: Colors.white,
+                            scaffoldBackgroundColor: cream,
                             colorScheme:
                                 ColorScheme.fromSeed(seedColor: forest),
-                            fontFamily: GoogleFonts.cairo().fontFamily),
+                            fontFamily: GoogleFonts.cairo().fontFamily,
+                            cardTheme: CardThemeData(
+                              color: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                side: const BorderSide(color: Color(0xFFE7DFC9)),
+                              ),
+                            ),
+                            appBarTheme: const AppBarTheme(
+                              backgroundColor: cream,
+                              elevation: 0,
+                              foregroundColor: forest,
+                            ),
+                            navigationBarTheme: NavigationBarThemeData(
+                              backgroundColor: Colors.white,
+                              indicatorColor: const Color(0xFFD9EBDD),
+                              labelTextStyle: WidgetStateProperty.all(
+                                  const TextStyle(fontSize: 12)),
+                            ),
+                            filledButtonTheme: FilledButtonThemeData(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: forest,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16)),
+                              ),
+                            )),
                         home: state is AuthAuthenticated ? HomeShell(uid: state.user.uid):SplashScreen());
                   },
                 )),
