@@ -15,6 +15,7 @@ class HomePage extends StatelessWidget {
   final void Function(Person) onPray;
   final VoidCallback onAdd;
   final void Function(Person) onOpen;
+  final void Function(int)? onNavigate;
   const HomePage(
       {super.key,
       required this.people,
@@ -22,7 +23,8 @@ class HomePage extends StatelessWidget {
       required this.prayersToday,
       required this.onPray,
       required this.onAdd,
-      required this.onOpen});
+      required this.onOpen,
+      this.onNavigate});
 
   String? getTodayDua() {
     if (dailyDuas.isEmpty) return null;
@@ -61,20 +63,7 @@ class HomePage extends StatelessWidget {
                       fontWeight: FontWeight.bold)),
               const Spacer(),
               GestureDetector(
-                onTap: () => showDialog(
-                  context: context,
-                  builder: (_) => AlertDialog(
-                    title: const Text('تذكير الدعاء'),
-                    content: Text(people.isEmpty
-                        ? 'ضيفي شخص عزيز واضبطي وقت التذكير من الإعدادات، وهيوصلك إشعار باسمه كل يوم.'
-                        : 'التذكير اليومي شغال لـ${people.where((p) => p.reminder).length} من أحبتي. لتغيير الوقت ادخلي الإعدادات.'),
-                    actions: [
-                      TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text('تمام')),
-                    ],
-                  ),
-                ),
+                onTap: () => onNavigate?.call(3),
                 child: Stack(children: [
                 Container(
                   width: 44,
@@ -230,23 +219,28 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 22),
             Row(children: [
-              const _Feature(
+              _Feature(
                   icon: Icons.notifications_none,
                   title: 'تذكير يومي',
-                  subtitle: 'لا يفوتك الدعاء'),
-              const _Feature(
+                  subtitle: 'لا يفوتك الدعاء',
+                  onTap: () => onNavigate?.call(3)),
+              _Feature(
                   icon: Icons.menu_book_outlined,
                   title: 'أدعية متنوعة',
-                  subtitle: 'لمن تحب'),
+                  subtitle: 'لمن تحب',
+                  onTap: () => onNavigate?.call(2)),
               _Feature(
                   icon: Icons.favorite_border,
                   title: 'متابعة الاستمرارية',
                   subtitle: people.isEmpty
                       ? 'أضيفي أحبتك'
-                      : '${people.length} من أحبتك'),
+                      : '${people.length} من أحبتك',
+                  onTap: () => onNavigate?.call(1)),
             ]),
             const SizedBox(height: 20),
-            Container(
+            GestureDetector(
+              onTap: first == null ? onAdd : () => onOpen(first),
+              child: Container(
               padding:
                   const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
               decoration: BoxDecoration(
@@ -293,6 +287,7 @@ class HomePage extends StatelessWidget {
                       ]),
                 ),
               ]),
+              ),
             ),
             const SizedBox(height: 24),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -324,12 +319,18 @@ class _Feature extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
+  final VoidCallback? onTap;
   const _Feature(
-      {required this.icon, required this.title, required this.subtitle});
+      {required this.icon,
+      required this.title,
+      required this.subtitle,
+      this.onTap});
 
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Column(children: [
+        child: GestureDetector(
+          onTap: onTap,
+          child: Column(children: [
           Container(
             width: 52,
             height: 52,
@@ -346,6 +347,7 @@ class _Feature extends StatelessWidget {
           Text(subtitle,
               textAlign: TextAlign.center,
               style: const TextStyle(color: Color(0xFF6D7B73), fontSize: 11)),
-        ]),
+          ]),
+        ),
       );
 }
