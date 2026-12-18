@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:athar/core/helper/show_thanks.dart';
 import 'package:athar/core/notification/daily_duas.dart';
 import 'package:athar/core/theme/app_colors.dart';
+import 'package:athar/core/widgets/islamic_pattern.dart';
 import 'package:athar/features/home/data/models/person_model.dart';
 import 'package:athar/features/people/widgets/state_box.dart';
 import 'package:flutter/material.dart';
@@ -110,10 +111,16 @@ class _PersonDetailsState extends State<PersonDetails> {
                 style: const TextStyle(color: Color(0xFF718078)))),
         const SizedBox(height: 24),
         Container(
-            padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
                 color: forest, borderRadius: BorderRadius.circular(24)),
-            child: Column(children: [
+            child: Stack(children: [
+              const Positioned.fill(
+                  child: ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(24)),
+                      child: IslamicPattern(opacity: 0.18))),
+              Padding(
+                  padding: const EdgeInsets.all(22),
+                  child: Column(children: [
               const Text('دعاء اليوم',
                   style: TextStyle(color: Color(0xFFC8DCC8))),
               const SizedBox(height: 12),
@@ -141,6 +148,7 @@ class _PersonDetailsState extends State<PersonDetails> {
                     label: const Text('شارك الدعوة',
                         style: TextStyle(color: Colors.white))),
               ]),
+                  ])),
             ])),
         const SizedBox(height: 24),
         Row(children: [

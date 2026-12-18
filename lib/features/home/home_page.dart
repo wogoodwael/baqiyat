@@ -1,5 +1,6 @@
 import 'package:athar/core/helper/show_thanks.dart';
 import 'package:athar/core/theme/app_colors.dart';
+import 'package:athar/core/widgets/islamic_pattern.dart';
 import 'package:athar/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:athar/features/auth/presentation/cubit/auth_state.dart';
 import 'package:athar/features/home/data/models/person_model.dart';
@@ -54,10 +55,16 @@ class HomePage extends StatelessWidget {
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 24),
             Container(
-                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                     color: forest, borderRadius: BorderRadius.circular(24)),
-                child: Column(
+                child: Stack(children: [
+                  const Positioned.fill(
+                      child: ClipRRect(
+                          borderRadius: BorderRadius.all(Radius.circular(24)),
+                          child: IslamicPattern(opacity: 0.18))),
+                  Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text('دعاء اليوم',
@@ -81,7 +88,8 @@ class HomePage extends StatelessWidget {
                                 },
                           icon: const Icon(Icons.favorite_border),
                           label: const Text('دعوت له'))
-                    ])),
+                      ])),
+                ])),
             const SizedBox(height: 24),
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               const Text('أحبتي الذين أذكرهم اليوم',
