@@ -197,7 +197,23 @@ class _SettingsPageState extends State<SettingsPage> {
                   ...widget.people.map(
                     (p) => SwitchListTile(
                       value: p.reminder,
-                      onChanged: (v) => widget.onToggle(p, v),
+                      onChanged: (v) async {
+                        widget.onToggle(p, v);
+                        // إعادة جدولة فورية عشان التفعيل/الإيقاف يسري من النهاردة.
+                        final time = _reminderTime;
+                        if (time != null) {
+                          final names = widget.people
+                              .where((x) =>
+                                  identical(x, p) ? v : x.reminder)
+                              .map((x) => x.name)
+                              .toList();
+                          await NotificationService.scheduleDaily(
+                            hour: time.hour,
+                            minute: time.minute,
+                            personNames: names,
+                          );
+                        }
+                      },
                       secondary:
                           const Icon(Icons.favorite_border, color: forest),
                       title: Text(p.name),

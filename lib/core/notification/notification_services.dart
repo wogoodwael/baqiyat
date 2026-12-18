@@ -93,8 +93,11 @@ static Future<void> initialize() async {
       return;
     }
 
+    // iOS حدّه 64 إشعارًا مجدولًا، فنقلل الأيام لو الأشخاص كتير.
+    final maxDays = 60 ~/ personNames.length;
+    final effectiveDays = daysAhead < maxDays ? daysAhead : maxDays;
     var id = 1001;
-    for (var day = 0; day < daysAhead; day++) {
+    for (var day = 0; day < effectiveDays; day++) {
       final date = firstDay.add(Duration(days: day));
       for (var i = 0; i < personNames.length; i++) {
         final name = personNames[i];
