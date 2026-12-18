@@ -60,7 +60,22 @@ class HomePage extends StatelessWidget {
                       fontSize: 26,
                       fontWeight: FontWeight.bold)),
               const Spacer(),
-              Stack(children: [
+              GestureDetector(
+                onTap: () => showDialog(
+                  context: context,
+                  builder: (_) => AlertDialog(
+                    title: const Text('تذكير الدعاء'),
+                    content: Text(people.isEmpty
+                        ? 'ضيفي شخص عزيز واضبطي وقت التذكير من الإعدادات، وهيوصلك إشعار باسمه كل يوم.'
+                        : 'التذكير اليومي شغال لـ${people.where((p) => p.reminder).length} من أحبتي. لتغيير الوقت ادخلي الإعدادات.'),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('تمام')),
+                    ],
+                  ),
+                ),
+                child: Stack(children: [
                 Container(
                   width: 44,
                   height: 44,
@@ -82,7 +97,8 @@ class HomePage extends StatelessWidget {
                         color: gold, shape: BoxShape.circle),
                   ),
                 ),
-              ]),
+                ]),
+              ),
             ]),
             const SizedBox(height: 18),
             Row(children: [
