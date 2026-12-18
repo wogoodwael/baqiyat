@@ -3,17 +3,19 @@ import 'package:athar/core/theme/app_colors.dart';
 import 'package:athar/features/home/data/models/person_model.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:athar/features/impact/surah_page.dart';
 
 /// صفحة أثري: أدعية وقراءة قرآن تهديها للمتوفى، من غير مساهمات مالية.
 class ImpactPage extends StatefulWidget {
   final int prayersToday;
   final List<Person> people;
   final void Function(Person) onPray;
+  final void Function(Person) onQuranRead;
   const ImpactPage(
       {super.key,
       required this.prayersToday,
       this.people = const [],
-      required this.onPray});
+      required this.onPray, required this.onQuranRead});
 
   @override
   State<ImpactPage> createState() => _ImpactPageState();
@@ -91,14 +93,24 @@ class _ImpactPageState extends State<ImpactPage> {
       const SizedBox(height: 12),
       ...surahs.map((s) => Card(
             elevation: 0,
-            child: ExpansionTile(
+            child: ListTile(
               leading: const Icon(Icons.menu_book_outlined, color: forest),
               title: Text('سورة ${s.$1}'),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(s.$2,
-                      style: const TextStyle(fontSize: 17, height: 1.9)),
+              subtitle: const Text('اضغطي للقراءة كاملة'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SurahPage(
+                    title: s.$1,
+                    text: s.$2,
+                    person: person,
+                    onRead: widget.onQuranRead,
+                  ),
+                ),
+              ),
+            ),
+          )),
                 ),
                 if (person != null)
                   Padding(

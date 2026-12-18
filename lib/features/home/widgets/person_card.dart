@@ -1,5 +1,6 @@
 import 'package:athar/core/theme/app_colors.dart';
 import 'package:athar/features/home/data/models/person_model.dart';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 
 class PersonCard extends StatelessWidget {
@@ -22,9 +23,14 @@ class PersonCard extends StatelessWidget {
               const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
           leading: CircleAvatar(
               backgroundColor: const Color(0xFFD9EBDD),
-              child: Text(person.initial,
-                  style: const TextStyle(
-                      color: forest, fontWeight: FontWeight.bold))),
+              backgroundImage: person.photoBase64 == null
+                  ? null
+                  : MemoryImage(base64Decode(person.photoBase64!)),
+              child: person.photoBase64 == null
+                  ? Text(person.initial,
+                      style: const TextStyle(
+                          color: forest, fontWeight: FontWeight.bold))
+                  : null),
           title: Text(person.name,
               style:
                   const TextStyle(fontWeight: FontWeight.bold, color: forest)),

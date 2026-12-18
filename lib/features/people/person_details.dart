@@ -149,7 +149,10 @@ class _PersonDetailsState extends State<PersonDetails> {
                   StatBox(label: 'إجمالي الدعاء', value: '${person.prayers}')),
           Expanded(
               child: StatBox(
-                  label: 'التذكير', value: person.reminder ? 'مفعّل' : 'متوقف'))
+                  label: 'التذكير', value: person.reminder ? 'مفعّل' : 'متوقف')),
+          Expanded(
+              child: StatBox(
+                  label: 'قراءة قرآن', value: '${person.quranReads}'))
         ]),
       ]),
     );

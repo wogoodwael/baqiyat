@@ -16,6 +16,7 @@ class PeopleRepository {
   });
   Future<void> updatePerson(String uid, Person person) =>
       _collection(uid).doc(person.id).update(person.toJson());
+  Future<void> incrementQuranRead(String uid, Person person) => _collection(uid).doc(person.id).update({'quranReads': FieldValue.increment(1)});
   Future<void> incrementPrayer(String uid, Person person) async {
     final batch = _firestore.batch();
     batch.update(_collection(uid).doc(person.id), {
