@@ -1,6 +1,7 @@
 import 'package:athar/core/theme/app_colors.dart';
 import 'package:athar/features/home/data/models/person_model.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:quran/quran.dart';
 
 /// صفحة قراءة سورة كاملة من باكدج quran، وإهداؤها للمتوفى.
@@ -35,15 +36,15 @@ class SurahPage extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: 16),
                   child: Text(basmala,
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 22, color: forest)),
+                      style: GoogleFonts.amiri(fontSize: 24, color: forest)),
                 ),
               Text(
                 List.generate(verseCount,
                         (i) => getVerse(surahNumber, i + 1, verseEndSymbol: true))
                     .join(' '),
                 textAlign: TextAlign.center,
-                style:
-                    const TextStyle(fontSize: 22, height: 2.1, color: forest),
+                style: GoogleFonts.amiri(
+                    fontSize: 24, height: 2.2, color: forest),
               ),
             ]),
           ),
