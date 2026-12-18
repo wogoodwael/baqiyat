@@ -43,20 +43,31 @@ class HomePage extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
           children: [
-            Text(
-              'اهلا $userName',
-              style: const TextStyle(color: Color(0xFF6D7B73)),
-            ),
-            const SizedBox(height: 4),
-            const Text('ما الأثر الذي ستتركينه اليوم؟',
-                style: TextStyle(
-                    color: forest,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold)),
-            const SizedBox(height: 24),
+            const Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(Icons.nightlight_round, color: gold, size: 28),
+              SizedBox(width: 8),
+              Text('باقِيات',
+                  style: TextStyle(
+                      color: forest,
+                      fontSize: 34,
+                      fontWeight: FontWeight.bold)),
+            ]),
+            const Center(
+                child: Text('تذكير يومي بالدعاء لمن تحب',
+                    style: TextStyle(color: Color(0xFF6D7B73), fontSize: 15))),
+            const SizedBox(height: 8),
+            Center(
+                child: Text('أهلاً $userName، ما الأثر الذي ستتركينه اليوم؟',
+                    style: const TextStyle(
+                        color: forest,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600))),
+            const SizedBox(height: 20),
             Container(
                 decoration: BoxDecoration(
-                    color: forest, borderRadius: BorderRadius.circular(24)),
+                    color: forest,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: gold, width: 1.5)),
                 child: Stack(children: [
                   const Positioned.fill(
                       child: ClipRRect(
