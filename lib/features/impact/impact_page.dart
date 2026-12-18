@@ -104,19 +104,6 @@ class _ImpactPageState extends State<ImpactPage> {
               ),
             ),
           )),
-                ),
-                if (person != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: FilledButton.icon(
-                      onPressed: () => widget.onPray(person),
-                      icon: const Icon(Icons.favorite),
-                      label: Text('أهديتها لـ${person.name}'),
-                    ),
-                  ),
-              ],
-            ),
-          )),
     ]);
   }
 }
