@@ -58,14 +58,14 @@ class _HomeShellState extends State<HomeShell> {
                   onPray: pray,
                   onAdd: add,
                   onOpen: (p) => openPerson(context, p,
-                      onPray: (_) => pray(p), onSave: (_) {})),
+                      onPray: (_) => pray(p), onSave: (updated) => context.read<PeopleCubit>().savePerson(updated))),
               PeoplePage(
                   people: people,
                   onPray: pray,
                   onAdd: add,
                   onOpen: (p) => openPerson(context, p,
-                      onPray: (_) => pray(p), onSave: (_) {})),
-              ImpactPage(prayersToday: prayersToday),
+                      onPray: (_) => pray(p), onSave: (updated) => context.read<PeopleCubit>().savePerson(updated))),
+              ImpactPage(prayersToday: prayersToday, people: people, onPray: pray),
               SettingsPage(
                   people: people,
                   onToggle: (p, v) =>

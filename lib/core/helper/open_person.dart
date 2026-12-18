@@ -14,7 +14,7 @@ void openPerson(
         builder: (_) => Directionality(
           textDirection: TextDirection.rtl,
           child: PersonDetails(
-              person: p, onPray: () => onPray(p), onSave: () => onSave(p)),
+              person: p, onPray: () => onPray(p), onSave: onSave),
         ),
       ),
     );

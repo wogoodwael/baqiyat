@@ -1,57 +1,117 @@
+import 'package:athar/core/notification/daily_duas.dart';
 import 'package:athar/core/theme/app_colors.dart';
-import 'package:athar/features/impact/presentation/cubit/impact_cubit.dart';
-import 'package:athar/features/impact/presentation/cubit/impact_state.dart';
-import 'package:athar/features/project/project_card.dart';
+import 'package:athar/features/home/data/models/person_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:share_plus/share_plus.dart';
 
-class ImpactPage extends StatelessWidget {
+/// صفحة أثري: أدعية وقراءة قرآن تهديها للمتوفى، من غير مساهمات مالية.
+class ImpactPage extends StatefulWidget {
   final int prayersToday;
-  const ImpactPage({super.key, required this.prayersToday});
+  final List<Person> people;
+  final void Function(Person) onPray;
+  const ImpactPage(
+      {super.key,
+      required this.prayersToday,
+      this.people = const [],
+      required this.onPray});
+
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<ImpactCubit, ImpactState>(builder: (context, state) {
-        if (state.loading && state.projects.isEmpty)
-          return const Center(child: CircularProgressIndicator());
-        if (state.error != null && state.projects.isEmpty)
-          return Center(child: Text(state.error!));
-        return ListView(padding: const EdgeInsets.all(20), children: [
-          const Text('أثري',
-              style: TextStyle(
-                  fontSize: 27, fontWeight: FontWeight.bold, color: forest)),
-          const SizedBox(height: 6),
-          const Text('أعمال بسيطة… وأجر مستمر',
-              style: TextStyle(color: Color(0xFF718078))),
-          const SizedBox(height: 22),
-          Container(
-              padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                  color: forest, borderRadius: BorderRadius.circular(24)),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('حصيلة أثرك هذا الشهر',
-                        style: TextStyle(color: Color(0xFFC8DCC8))),
-                    const SizedBox(height: 10),
-                    Text('${state.stats.prayers + prayersToday}',
-                        style: const TextStyle(
-                            fontSize: 42,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold)),
-                    Text('دعاءً و ${state.stats.charitableActions} أعمال خيرية',
-                        style: const TextStyle(color: Colors.white))
-                  ])),
-          const SizedBox(height: 24),
-          const Text('مشاريع أستطيع إكمالها',
-              style: TextStyle(
-                  fontSize: 18, fontWeight: FontWeight.bold, color: forest)),
-          const SizedBox(height: 12),
-          if (state.projects.isEmpty)
-            const Text('لا توجد مشاريع مضافة حاليًا')
-          else
-            ...state.projects.map((p) => ProjectCard(
-                project: p,
-                onContribute: () => context.read<ImpactCubit>().contribute(p)))
-        ]);
-      });
+  State<ImpactPage> createState() => _ImpactPageState();
+}
+
+class _ImpactPageState extends State<ImpactPage> {
+  Person? selected;
+  int duaOffset = 0;
+
+  static const surahs = [
+    ('الفاتحة', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'),
+    ('يس', 'يس ۝ وَالْقُرْآنِ الْحَكِيمِ ۝ إِنَّكَ لَمِنَ الْمُرْسَلِينَ ۝ عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ'),
+    ('الملك', 'تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ ۝ الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا'),
+    ('الإخلاص', 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'),
+    ('الفلق', 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ'),
+    ('الناس', 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final person = selected ??
+        (widget.people.isNotEmpty ? widget.people.first : null);
+    final name = person?.name ?? 'من نحب';
+    final duas = List.generate(
+      5,
+      (i) => duaForDay(
+        personName: name,
+        date: DateTime.now().add(Duration(days: duaOffset + i)),
+      ),
+    );
+    return ListView(padding: const EdgeInsets.all(20), children: [
+      const Text('أثري',
+          style: TextStyle(
+              fontSize: 27, fontWeight: FontWeight.bold, color: forest)),
+      const SizedBox(height: 6),
+      const Text('دعاء وقرآن يصل إليهم… من غير ما تدفع حاجة',
+          style: TextStyle(color: Color(0xFF718078))),
+      const SizedBox(height: 22),
+      if (widget.people.length > 1)
+        Wrap(
+          spacing: 8,
+          children: widget.people
+              .map((p) => ChoiceChip(
+                    label: Text(p.name),
+                    selected: person?.id == p.id,
+                    onSelected: (_) => setState(() => selected = p),
+                  ))
+              .toList(),
+        ),
+      const SizedBox(height: 16),
+      Text('أدعية لـ$name',
+          style: TextStyle(
+              fontSize: 18, fontWeight: FontWeight.bold, color: forest)),
+      const SizedBox(height: 12),
+      ...duas.map((dua) => Card(
+            elevation: 0,
+            child: ListTile(
+              leading: const Icon(Icons.favorite_border, color: forest),
+              title: Text(dua, style: const TextStyle(height: 1.6)),
+              trailing: IconButton(
+                icon: const Icon(Icons.share),
+                onPressed: () => Share.share('ادعوا معايا لـ$name 🤲\n$dua'),
+              ),
+            ),
+          )),
+      OutlinedButton.icon(
+        onPressed: () => setState(() => duaOffset += 5),
+        icon: const Icon(Icons.refresh),
+        label: const Text('أدعية تانية'),
+      ),
+      const SizedBox(height: 24),
+      const Text('اقرأ قرآن وأهديه لهم',
+          style: TextStyle(
+              fontSize: 18, fontWeight: FontWeight.bold, color: forest)),
+      const SizedBox(height: 12),
+      ...surahs.map((s) => Card(
+            elevation: 0,
+            child: ExpansionTile(
+              leading: const Icon(Icons.menu_book_outlined, color: forest),
+              title: Text('سورة ${s.$1}'),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(s.$2,
+                      style: const TextStyle(fontSize: 17, height: 1.9)),
+                ),
+                if (person != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: FilledButton.icon(
+                      onPressed: () => widget.onPray(person),
+                      icon: const Icon(Icons.favorite),
+                      label: Text('أهديتها لـ${person.name}'),
+                    ),
+                  ),
+              ],
+            ),
+          )),
+    ]);
+  }
 }

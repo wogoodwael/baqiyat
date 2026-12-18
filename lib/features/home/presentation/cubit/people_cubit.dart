@@ -10,6 +10,7 @@ class PeopleCubit extends Cubit<PeopleState> {
   void load() { emit(PeopleLoading()); _subscription = repository.watchPeople(uid).listen((items) => emit(PeopleLoaded(items)), onError: (_) => emit(const PeopleFailure('تعذر تحميل البيانات من Firebase'))); }
   Future<void> addPerson(Person person) => repository.addPerson(uid, person);
   Future<void> pray(Person person) => repository.incrementPrayer(uid, person);
+  Future<void> savePerson(Person person) => repository.updatePerson(uid, person);
   Future<void> toggleReminder(Person person, bool value) => repository.updatePerson(uid, person.copyWith(reminder: value));
   @override Future<void> close() { _subscription?.cancel(); return super.close(); }
 }
