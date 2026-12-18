@@ -67,6 +67,10 @@ class _SettingsPageState extends State<SettingsPage> {
       await NotificationService.scheduleDaily(
         hour: selected.hour,
         minute: selected.minute,
+        personNames: widget.people
+            .where((p) => p.reminder)
+            .map((p) => p.name)
+            .toList(),
       );
 
       final uid = currentUserId;

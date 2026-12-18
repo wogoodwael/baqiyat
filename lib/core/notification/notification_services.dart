@@ -1,3 +1,4 @@
+import 'package:athar/core/notification/daily_duas.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz;
@@ -52,49 +53,67 @@ static Future<void> initialize() async {
     await androidPlugin?.requestNotificationsPermission();
   }
 
+  /// يجدول تذكيرًا لكل شخص مفعّل عنده التذكير، باسمه ودعاء مختلف كل يوم.
+  /// iOS بيحتفظ بحد أقصى 64 إشعار مجدول، فبنجدول أقرب [daysAhead] يوم
+  /// ونجدد الجدولة كل ما التطبيق يتفتح.
   static Future<void> scheduleDaily({
     required int hour,
     required int minute,
+    required List<String> personNames,
+    int daysAhead = 14,
   }) async {
+    await cancelDaily();
     final now = tz.TZDateTime.now(tz.local);
-    var scheduled = tz.TZDateTime(
-      tz.local,
-      now.year,
-      now.month,
-      now.day,
-      hour,
-      minute,
-    );
-
-    if (scheduled.isBefore(now)) {
-      scheduled = scheduled.add(const Duration(days: 1));
+    var firstDay = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
+    if (firstDay.isBefore(now)) {
+      firstDay = firstDay.add(const Duration(days: 1));
     }
-    print('Timezone: ${tz.local.name}');
-    print('Current: ${tz.TZDateTime.now(tz.local)}');
 
-print('Current: $now');
-    print('Selected: $hour:$minute');
-    print('Scheduled: $scheduled');
-
-    await plugin.zonedSchedule(
-      id: 1001,
-      title: 'دعاء اليوم',
-      body: 'حان وقت الدعاء وترك أثر جميل',
-      scheduledDate: scheduled,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'daily_dua_channel',
-          'تذكير الدعاء اليومي',
-          channelDescription: 'تذكير يومي بالدعاء',
-          importance: Importance.high,
-          priority: Priority.high,
-        ),
-        iOS: DarwinNotificationDetails(),
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'daily_dua_channel',
+        'تذكير الدعاء اليومي',
+        channelDescription: 'تذكير يومي بالدعاء',
+        importance: Importance.high,
+        priority: Priority.high,
       ),
-androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
+      iOS: DarwinNotificationDetails(),
     );
+
+    if (personNames.isEmpty) {
+      await plugin.zonedSchedule(
+        id: 1001,
+        title: 'دعاء اليوم',
+        body: 'حان وقت الدعاء وترك أثر جميل',
+        scheduledDate: firstDay,
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+      return;
+    }
+
+    var id = 1001;
+    for (var day = 0; day < daysAhead; day++) {
+      final date = firstDay.add(Duration(days: day));
+      for (var i = 0; i < personNames.length; i++) {
+        final name = personNames[i];
+        await plugin.zonedSchedule(
+          id: id++,
+          title: 'ادعي لـ$name 🤲',
+          body: duaForDay(personName: name, date: date, personIndex: i),
+          scheduledDate: date,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      }
+    }
   }
 
-  static Future<void> cancelDaily() => plugin.cancel(id:  1001);
+  static Future<void> cancelDaily() async {
+    final pending = await plugin.pendingNotificationRequests();
+    for (final request in pending) {
+      if (request.id >= 1001) await plugin.cancel(id: request.id);
+    }
+  }
 }
